@@ -10,14 +10,26 @@ For more insights into what changed in the database libraries, [check the Object
 
 - Requires Android apps to compile with SDK 36 (Android 16).
 - Update Android and JVM libraries to database version `6.0.0-rc-2026-11-13`.
+- **Experimental support for KSP**: when the plugin detects the [KSP plugin](https://kotlinlang.org/docs/ksp-quickstart.html) (`com.google.devtools.ksp`), it will configure the new experimental KSP processor [#1075](https://github.com/objectbox/objectbox-java/issues/1075)
+  - Supports inline value classes like `UInt`.
+  - Supports `@get:JvmName` to rename the getter of a property used in generated code.
+- Admin: modernized user interface based on Vue.js 3 and Material Design 3
+- Admin: optimized pages now loading faster
+- Android: log messages now use the logcat tag "ObjectBox" (previously "Box")
+- Closing a store with an open transaction created in the same thread is more robust now: the transaction gets aborted with a warning instead of entering an infinite loop state (note that this is still a programming error and should be avoided in the first place).
+- Internal fixes and improvements
 - The Android database libraries no longer prevent R8 from minifying an Android app build ("Missing classes detected while running R8.").
+- objectbox-kotlin, objectbox-rxjava3 and objectbox-meshsync-android: require at least Kotlin compiler and standard library 2.2.0.
 - ToOne: `setAndPutTarget()` and `setAndPutTargetAlways()` actually create the relation to the source object when the target object is new (its ID is 0).
 - Query: `setParameters()` supports flex key/value conditions with integer and floating point values, e.g. of `equalKeyValue(key, long)` or `greaterKeyValue(key, double)`.
 - Queries: remove deprecated `containsKeyValue()` condition, use the `equalKeyValue()` condition instead.
 - Admin: remove deprecated `AndroidObjectBrowser` helper class, use `Admin` instead.
-- **Experimental support for KSP**
-  - Add back support for inline value classes like `UInt`.
-  - Support `@get:JvmName` to rename the getter of a property used in generated code.
+- Admin: make keep-alive service compatible with Android 14 and newer.
+- ObjectBox Gradle plugin
+  - Requires at least Gradle 8.3.
+  - When using built-in Kotlin with Android Gradle Plugin 9, applies AGPs custom kapt plugin or suggests to add it, adds the ObjectBox Kotlin dependency.
+  - Error when an index or a relation uses an existing UID, prevent creating duplicate UIDs for them
+- ObjectBox Maven plugin: release `1.4.0-beta.1`, supports transforming entity classes with Java 11 byte code (class file major version 55).
 
 ### Vector search
 
@@ -36,48 +48,30 @@ For more insights into what changed in the database libraries, [check the Object
 
 ### Sync
 
+- **New** [Mesh Sync API](https://sync.objectbox.io/mesh-sync): peer-to-peer (P2P) synchronization between sync clients without a central server.
+  - Attach a `MeshConfig` via `SyncBuilder.mesh()` and query the running mesh via `SyncClient.getMesh()` (state, connected peer count, statistics counters). Mesh configurations are created by ObjectBox platform libraries that provide a mesh network (transport).
+  - New artifact `objectbox-meshsync-android`: provides the mesh network for Android using Google Nearby Connections. Add it next to the Sync variant of the Android library (like `objectbox-sync-android`) and create a mesh configuration with `AndroidMeshSync.createConfig(context, meshId)`. It includes the permissions required by Nearby Connections and the `play-services-nearby` dependency. See [its README for details](objectbox-meshsync-android/README.md).
+  - New `MeshConfig` option `txLogMaxAgeSeconds()` (age-based pruning of the local TX logs; default: 8 hours).- Requires a server that supports Sync protocol version 12.
 - New resync: `SyncClient.requestResync()` reconciles a client with the server while keeping its local data and only transferring the differences (compares object IDs and content hashes; requires a server supporting Sync protocol version 12). Advanced tuning (typically not needed): `SyncBuilder.resyncAssumedChanges()` and `SyncClient.setResyncAssumedChanges()`.
-- Changed sync filters (e.g. changed filter variables) now resync instead of resetting the client's data (with servers supporting Sync protocol version 12).
-- Mesh Sync: new `MeshConfig` option `txLogMaxAgeSeconds()` (age-based pruning of the local TX logs; default: 8 hours).
+- Changed sync filters (e.g. changed filter variables) now resync instead of resetting the client's data (with servers supporting Sync protocol version 12); `applyFilterVariables()` reconnects to apply changed variables.
 
 ## 6.0.0-beta3 - 2026-10-20
 
+This pre-release was superseded by 6.0.0-rc, see there for details.
+
 - Update Android and JVM libraries to database version `6.0.0-beta-2026-10-16`
-- ObjectBox Gradle plugin
-  - **Experimental support for KSP**: when the plugin detects the [KSP plugin](https://kotlinlang.org/docs/ksp-quickstart.html) (`com.google.devtools.ksp`), it will configure the new experimental KSP processor [#1075](https://github.com/objectbox/objectbox-java/issues/1075)
-  - Error when an index or a relation uses an existing UID, prevent creating duplicate UIDs for them
-- ObjectBox Maven plugin: release `1.4.0-beta.1`, supports transforming entity classes with Java 11 byte code (class file major version 55).
 
 ## 6.0.0-beta2 - 2026-10-06
 
+This pre-release was superseded by 6.0.0-rc, see there for details.
+
 - Update Android and JVM libraries to database version `6.0.0-beta-2026-10-05`.
-  - Closing a store with an open transaction created in the same thread is more robust now: the transaction gets aborted with a warning instead of entering an infinite loop state (note that this is still a programming error and should be avoided in the first place).
-- ObjectBox Gradle plugin: requires at least Gradle 8.3.
-- ObjectBox Gradle plugin: when using built-in Kotlin with Android Gradle Plugin 9, applies AGPs custom kapt plugin or suggests to add it, adds the ObjectBox Kotlin dependency.
-- objectbox-rxjava3 and objectbox-meshsync-android: require only Kotlin compiler and standard library 2.2.0 to match objectbox-kotlin
-- Admin: make keep-alive service compatible with Android 14 and newer.
-
-### Sync
-
-- Requires a server that supports Sync protocol version 12
-- Changed sync filters (e.g. changed filter variables) to resync instead of reset the client's data (V12 servers); `applyFilterVariables()` reconnects to apply changed variables
 
 ## 6.0.0-beta - 2026-07-14
 
+This pre-release was superseded by 6.0.0-rc, see there for details.
+
 - Update Android and JVM libraries to database version `6.0.0-beta-2026-07-13`
-  - Admin: modernized user interface based on Vue.js 3 and Material Design 3
-  - Admin: optimized pages now loading faster
-  - Android: log messages now use the logcat tag "ObjectBox" (previously "Box")
-  - Internal fixes and improvements
-- objectbox-kotlin: requires at least Kotlin compiler and standard library 2.2.0
-
-### Sync
-
-- Requires a server that supports Sync protocol version 11
-- **New** [Mesh Sync API](https://sync.objectbox.io/mesh-sync): peer-to-peer (P2P) synchronization between sync clients without a central server.  
-  - Attach a `MeshConfig` via `SyncBuilder.mesh()` and query the running mesh via `SyncClient.getMesh()` (state, connected peer count, statistics counters). 
-    Mesh configurations are created by ObjectBox platform libraries that provide a mesh network (transport).
-  - New artifact `objectbox-meshsync-android`: provides the mesh network for Android using Google Nearby Connections. Add it next to the Sync variant of the Android library (like `objectbox-sync-android`) and create a mesh configuration with `AndroidMeshSync.createConfig(context, meshId)`. It includes the permissions required by Nearby Connections and the `play-services-nearby` dependency. See [its README for details](objectbox-meshsync-android/README.md).
 
 ## 5.4.2 - 2026-05-05
 
