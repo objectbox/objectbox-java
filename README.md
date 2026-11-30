@@ -68,17 +68,17 @@ data class Person(
 )
  
 val store = MyObjectBox.builder()
-                .androidContext(context)
-                .build()
+    .androidContext(context)
+    .build()
  
 val box = store.boxFor(Person::class)
  
 var person = Person(firstName = "Joe", lastName = "Green")
-val id = box.put()   // Create
-person = box.get(id) // Read
+val id = box.put(person)  // Create
+person = box.get(id)      // Read
 person.lastName = "Black"
-box.put(person)     // Update
-box.remove(person)  // Delete
+box.put(person)           // Update
+box.remove(person)        // Delete
 ```
 
 ## Table of Contents
