@@ -125,11 +125,11 @@ The database libraries available for the ObjectBox Java SDK support:
 The ObjectBox Java SDK supports:
 
 - Java 8 or newer
-- Kotlin 1.7 or newer
+- Kotlin 2.2 or newer
 
 The [ObjectBox Gradle plugin](https://github.com/objectbox/objectbox-java-generator) supports:
 
-- Gradle 7.0 or newer
+- Gradle 8.3 or newer
 - Android Gradle Plugin 8.1 or newer
 - JDK 11 or newer
 
