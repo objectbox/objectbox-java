@@ -4,7 +4,8 @@
   <a href="https://docs.objectbox.io/getting-started">Getting Started</a> •
   <a href="https://docs.objectbox.io">Documentation</a> •
   <a href="https://github.com/objectbox/objectbox-examples">Example Apps</a> •
-  <a href="https://github.com/objectbox/objectbox-java/issues">Issues</a>
+  <a href="https://github.com/objectbox/objectbox-java/issues">Issues</a> •
+  <a href="https://objectbox.io/blog/">News</a>
 </p>
 
 <p align="center">
@@ -17,9 +18,6 @@
   <a href="https://github.com/objectbox/objectbox-java/blob/main/LICENSE.txt">
     <img src="https://img.shields.io/github/license/objectbox/objectbox-java?color=7DDC7D&logo=apache&style=flat-square" alt="Apache 2.0 license">
   </a>
-  <a href="https://twitter.com/ObjectBox_io">
-    <img src="https://img.shields.io/twitter/follow/objectbox_io?color=%20%2300aced&logo=twitter&style=flat-square" alt="Follow @ObjectBox_io">
-  </a>
 </p>
 
 # ObjectBox - Fast and Efficient Java Database (Android, JVM) with Vector Search
@@ -31,7 +29,7 @@ Enjoy exceptional speed, battery-friendly resource usage, and environmentally-fr
 
 ObjectBox provides a store with boxes to put objects into:
 
-#### JVM + Java example
+**JVM + Java example**
 
 ```java
 // Annotate a class to create a Box
@@ -58,7 +56,7 @@ box.put(person);              // Update
 box.remove(person);           // Delete
 ```
 
-#### Android + Kotlin example
+**Android + Kotlin example**
 
 ```kotlin
 // Annotate a class to create a Box
@@ -89,6 +87,7 @@ box.remove(person)  // Delete
 - [Getting Started](#getting-started)
   - [Gradle setup](#gradle-setup)
   - [Maven setup](#maven-setup)
+- [FAQ and Troubleshooting](#frequently-asked-questions-and-troubleshooting)
 - [Why use ObjectBox?](#why-use-objectbox-for-java-data-management)
 - [Community and Support](#community-and-support)
 - [Changelog](#changelog)
@@ -97,11 +96,11 @@ box.remove(person)  // Delete
 
 ## Key Features
 
-🧠 **First on-device vector database:** easily manage vector data and perform fast vector search
-🏁 **High performance:** exceptional speed, outperforming alternatives like SQLite and Realm in all CRUD operations.\
-💚 **Efficient Resource Usage:** minimal CPU, power and memory consumption for maximum flexibility and sustainability.\
-🔗 **[Built-in Object Relations](https://docs.objectbox.io/relations):** built-in support for object relations, allowing you to easily establish and manage relationships between objects.\
-👌 **Ease of use:** concise API that eliminates the need for complex SQL queries, saving you time and effort during development.
+- 🧠 **First on-device vector database:** easily manage vector data and perform fast vector search
+- 🏁 **High performance:** exceptional speed, outperforming alternatives like SQLite and Realm in all CRUD operations.
+- 💚 **Efficient Resource Usage:** minimal CPU, power and memory consumption for maximum flexibility and sustainability.
+- 🔗 **[Built-in Object Relations](https://docs.objectbox.io/relations):** built-in support for object relations, allowing you to easily establish and manage relationships between objects.
+- 👌 **Ease of use:** concise API that eliminates the need for complex SQL queries, saving you time and effort during development.
 
 ## Getting Started
 
@@ -392,15 +391,16 @@ approach is efficient for handling large data volumes and allows for easy model 
 
 ### Functionality
 
-💐 **[Queries](https://docs.objectbox.io/queries):** filter data as needed, even across relations\
-💻 **[Multiplatform](https://docs.objectbox.io/faq#on-which-platforms-does-objectbox-run):** supports Android and JVM on Linux (also on ARM), Windows and macOS\
-🌱 **Scalable:** handling millions of objects resource-efficiently with ease\
-🦮 **Statically typed:** compile time checks & optimizations\
-📃 **Automatic schema migrations:** no update scripts needed
+- 💐 **[Queries](https://docs.objectbox.io/queries):** filter data as needed, even across relations
+- 💻 **[Multiplatform](https://docs.objectbox.io/faq#on-which-platforms-does-objectbox-run):** supports Android and JVM on Linux (also on ARM), Windows and macOS
+- 🌱 **Scalable:** handling millions of objects resource-efficiently with ease
+- 🦮 **Statically typed:** compile time checks & optimizations
+- 📃 **Automatic schema migrations:** no update scripts needed
 
-**And much more than just data persistence**\
-🔄 **[ObjectBox Sync](https://objectbox.io/sync/):** keeps data in sync between devices and servers\
-🕒 **[ObjectBox TS](https://objectbox.io/time-series-database/):** time series extension for time based data
+**And much more than just data persistence:**
+
+- 🔄 **[ObjectBox Sync](https://objectbox.io/sync/):** keeps data in sync between devices and servers
+- 🕒 **[ObjectBox TS](https://objectbox.io/time-series-database/):** time series extension for time based data
 
 ## Community and Support
 
@@ -414,10 +414,10 @@ challenges in everyday app development?
 
 - Add [GitHub issues](https://github.com/ObjectBox/objectbox-java/issues)
 - Upvote important issues 👍
-- Drop us a line via contact[at]objectbox.io
+- Drop us a line via contact at objectbox.io
 - ⭐ us on GitHub if you like what you see!
 
-Thank you! Stay updated with our [blog](https://objectbox.io/blog).
+Thank you! Stay updated with our [blog](https://objectbox.io/blog/).
 
 ## Changelog
 
