@@ -436,7 +436,7 @@ Besides JVM based languages like Java and Kotlin, ObjectBox also offers:
 ## License
 
 ```text
-Copyright 2017-2025 ObjectBox Ltd.
+Copyright 2017-2026 ObjectBox Ltd.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
