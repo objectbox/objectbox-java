@@ -137,6 +137,9 @@ The [ObjectBox Gradle plugin](https://github.com/objectbox/objectbox-java-genera
 
 For Gradle projects, add the required plugins to your root Gradle script.
 
+> [!NOTE]
+> Using KSP instead of kapt is new. Please report any issues you find!
+
 When using a [TOML version catalog](https://docs.gradle.org/current/userguide/version_catalogs.html) and plugins syntax 
 (for alternatives see below):
           
@@ -148,6 +151,8 @@ When using a [TOML version catalog](https://docs.gradle.org/current/userguide/ve
 agp = "AGP_VERSION"
 # If using Kotlin
 kotlin = "KOTLIN_VERSION"
+# To use KSP instead of kapt
+ksp = "KSP_VERSION" # https://github.com/google/ksp/releases
 
 # Define a variable for the version of the ObjectBox plugin
 objectbox = "6.0.0-rc"
@@ -156,6 +161,8 @@ objectbox = "6.0.0-rc"
 # For an Android project, using Android Gradle Plugin 9.0 or newer
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-kapt = { id = "com.android.legacy-kapt", version.ref = "agp" }
+# Or, to use KSP instead of kapt
+kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
 # For an Android project, using Android Gradle Plugin 8.13 or older
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -165,6 +172,8 @@ kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
 # For a JVM project, if using Kotlin 
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
+# Or, to use KSP instead of kapt
+kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
 # Add an alias for the ObjectBox plugin
 objectbox = { id = "io.objectbox", version.ref = "objectbox" }
@@ -176,8 +185,10 @@ objectbox = { id = "io.objectbox", version.ref = "objectbox" }
 plugins {
     // For an Android project, using Android Gradle Plugin 9.0 or newer
     alias(libs.plugins.android.application) apply false
-    alias(libs.plugins.kotlin.kapt) apply false  
-  
+    alias(libs.plugins.kotlin.kapt) apply false
+    // Or, to use KSP instead of kapt
+    alias(libs.plugins.kotlin.ksp) apply false
+
     // For an Android project, using Android Gradle Plugin 8.13 or older
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.android) apply false
@@ -186,7 +197,9 @@ plugins {
     // For a JVM project, if using Kotlin
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.kapt) apply false
-  
+    // Or, to use KSP instead of kapt
+    alias(libs.plugins.kotlin.ksp) apply false
+
     // Add the ObjectBox plugin
     alias(libs.plugins.objectbox) apply false  
 }
@@ -220,6 +233,8 @@ plugins {
     // For an Android project, using Android Gradle Plugin 9.0 or newer
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.kapt)
+    // Or, to use KSP instead of kapt
+    alias(libs.plugins.kotlin.ksp)
     
     // For an Android project, using Android Gradle Plugin 8.13 or older
     alias(libs.plugins.android.application)
@@ -231,6 +246,8 @@ plugins {
     // Optional, if using Kotlin
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kotlin.kapt)
+    // Or, to use KSP instead of kapt
+    alias(libs.plugins.kotlin.ksp)
 
     // Finally, apply the ObjectBox plugin
     alias(libs.plugins.objectbox)
@@ -343,8 +360,10 @@ Then, in the Gradle script of your subproject apply the necessary plugins using 
 plugins {
     // For an Android project, using Android Gradle Plugin 9.0 or newer
     id("com.android.application") // or id("com.android.library")
-    id("com.android.legacy-kapt") 
-  
+    id("com.android.legacy-kapt")
+    // Or, to use KSP instead of kapt
+    id("com.google.devtools.ksp")
+
     // For an Android project, using Android Gradle Plugin 8.13 or older
     id("com.android.application") // or id("com.android.library")
     id("org.jetbrains.kotlin.android") // or kotlin("android")
@@ -355,6 +374,8 @@ plugins {
     // Optional, if using Kotlin
     id("org.jetbrains.kotlin.jvm") // or kotlin("jvm")
     id("org.jetbrains.kotlin.kapt") // or kotlin("kapt")  
+    // Or, to use KSP instead of kapt
+    id("com.google.devtools.ksp")
 
     // Finally, apply the ObjectBox plugin
     id("io.objectbox")
