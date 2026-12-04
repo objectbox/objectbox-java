@@ -125,6 +125,9 @@ public class Query<T> implements Closeable {
     native void nativeSetParameter(long handle, int entityId, int propertyId, @Nullable String parameterAlias,
                                     float[] values);
 
+    native void nativeSetParameterIgnoreIndex(long handle, int entityId, int propertyId,
+                                              @Nullable String parameterAlias, boolean ignore);
+
     native void nativeSetParameterVectorSearchLevel(long handle, int entityId, int propertyId,
                                                     @Nullable String parameterAlias, int level);
 
@@ -1159,6 +1162,35 @@ public class Query<T> implements Closeable {
     public Query<T> setParameterFilteredSearchMaxNodes(String alias, int maxNodes) {
         checkOpen();
         nativeSetParameterVectorFilteredSearchMaxNodes(handle, 0, 0, alias, maxNodes);
+        return this;
+    }
+
+    /**
+     * Switches the "ignore index" hint of the condition on the given property on or off for the next runs of this
+     * query, see {@link PropertyQueryCondition#ignoreIndex()}. For example, turn it on when the values set for the
+     * condition match most objects, and off when they match only a few.
+     *
+     * @param property The property of a condition of this query. If there are multiple conditions for the property,
+     * this applies to the first one; use an {@link #setParameterIgnoreIndex(String, boolean) alias} for the others.
+     * @param ignore Whether to check the condition for each object instead of looking it up in the index.
+     * @throws IllegalArgumentException if this query has no condition for the property, or when turning the hint on
+     * for a nearest neighbor condition.
+     */
+    public Query<T> setParameterIgnoreIndex(Property<?> property, boolean ignore) {
+        checkOpen();
+        nativeSetParameterIgnoreIndex(handle, property.getEntityId(), property.getId(), null, ignore);
+        return this;
+    }
+
+    /**
+     * Like {@link #setParameterIgnoreIndex(Property, boolean)}, but for the condition with the matching
+     * {@code alias}.
+     *
+     * @param alias as defined using {@link PropertyQueryCondition#alias(String)}.
+     */
+    public Query<T> setParameterIgnoreIndex(String alias, boolean ignore) {
+        checkOpen();
+        nativeSetParameterIgnoreIndex(handle, 0, 0, alias, ignore);
         return this;
     }
 
