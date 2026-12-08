@@ -7,6 +7,7 @@ For more insights into what changed in the database libraries, [check the Object
 ## Next release
 
 - Queries: add `ignoreIndex()` for conditions that match most objects, e.g. a broad filter of a vector search: `Chunk_.fileKey.oneOf(keys).ignoreIndex()`. The condition is then checked per object instead of using the index of the property. Switch it on or off on a built query with `query.setParameterIgnoreIndex(Chunk_.fileKey, true)`.
+- KSP: when using `@Convert`, correctly map Kotlin types (like `IntArray?` or `Array<Custom?>?`) to Java types.
 
 ## 6.0.0-rc - 2026-11-16
 
