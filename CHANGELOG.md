@@ -4,7 +4,7 @@ Notable changes to the ObjectBox Java library.
 
 For more insights into what changed in the database libraries, [check the ObjectBox C changelog](https://github.com/objectbox/objectbox-c/blob/main/CHANGELOG.md).
 
-## Next release
+## 6.0.0-rc.2 - 2026-12-21
 
 - Update Android and JVM libraries to database version `6.0.0-rc2-2026-12-20`.
   - Queries: "in" (one of) conditions on indexed integer properties (int, long, date, relation) now use the index instead of checking all objects.
