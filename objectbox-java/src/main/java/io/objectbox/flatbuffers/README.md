@@ -12,4 +12,4 @@ The Java library is expected in `objectbox-java`, e.g. run the script from the r
 
 ## Licensing
 
-Flatbuffers is licensed under the Apache License, Version 2.0.
+FlatBuffers is licensed under the Apache License, Version 2.0.

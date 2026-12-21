@@ -1,4 +1,9 @@
-<p align="center"><img width="466" src="https://raw.githubusercontent.com/objectbox/objectbox-java/master/logo.png" alt="ObjectBox"></p>
+<!-- Wrap logo in picture tag to prevent it from linking to the logo file. -->
+<p align="center">
+  <picture>
+    <img src="https://raw.githubusercontent.com/objectbox/objectbox-java/main/logo.png" alt="ObjectBox" width="400">
+  </picture>
+</p>
 
 <p align="center">
   <a href="https://docs.objectbox.io/getting-started">Getting Started</a> •
@@ -10,13 +15,7 @@
 
 <p align="center">
   <a href="https://github.com/objectbox/objectbox-java/releases/latest">
-    <img src="https://img.shields.io/github/v/release/objectbox/objectbox-java?color=7DDC7D&style=flat-square" alt="Latest Release">
-  </a>
-  <a href="https://github.com/objectbox/objectbox-java/stargazers">
-    <img src="https://img.shields.io/github/stars/objectbox/objectbox-java?color=17A6A6&logo=github&style=flat-square" alt="Star objectbox-java">
-  </a>
-  <a href="https://github.com/objectbox/objectbox-java/blob/main/LICENSE.txt">
-    <img src="https://img.shields.io/github/license/objectbox/objectbox-java?color=7DDC7D&logo=apache&style=flat-square" alt="Apache 2.0 license">
+    <img src="https://img.shields.io/github/v/release/objectbox/objectbox-java" alt="Latest Release">
   </a>
 </p>
 
