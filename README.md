@@ -1,23 +1,17 @@
 <!-- Wrap logo in picture tag to prevent it from linking to the logo file. -->
-<p align="center">
+<p>
   <picture>
     <img src="https://raw.githubusercontent.com/objectbox/objectbox-java/main/logo.png" alt="ObjectBox" width="400">
   </picture>
 </p>
 
-<p align="center">
-  <a href="https://docs.objectbox.io/getting-started">Getting Started</a> •
-  <a href="https://docs.objectbox.io">Documentation</a> •
-  <a href="https://github.com/objectbox/objectbox-examples">Example Apps</a> •
-  <a href="https://github.com/objectbox/objectbox-java/issues">Issues</a> •
-  <a href="https://objectbox.io/blog/">News</a>
-</p>
+[Getting Started](https://docs.objectbox.io/getting-started) •
+[Documentation](https://docs.objectbox.io) •
+[Example Apps](https://github.com/objectbox/objectbox-examples) •
+[Issues](https://github.com/objectbox/objectbox-java/issues) •
+[News](https://objectbox.io/blog/)
 
-<p align="center">
-  <a href="https://github.com/objectbox/objectbox-java/releases/latest">
-    <img src="https://img.shields.io/github/v/release/objectbox/objectbox-java" alt="Latest Release">
-  </a>
-</p>
+[![Latest Release](https://img.shields.io/github/v/release/objectbox/objectbox-java)](https://github.com/objectbox/objectbox-java/releases/latest)
 
 # ObjectBox - Fast and Efficient Java Database (Android, JVM) with Vector Search
 
