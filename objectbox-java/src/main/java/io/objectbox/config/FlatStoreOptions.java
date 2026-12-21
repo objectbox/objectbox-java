@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 ObjectBox Ltd. <https://objectbox.io>
+ * Copyright 2026 ObjectBox Ltd. https://objectbox.io
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,7 +30,6 @@ import io.objectbox.flatbuffers.LongVector;
 import io.objectbox.flatbuffers.ShortVector;
 import io.objectbox.flatbuffers.StringVector;
 import io.objectbox.flatbuffers.Struct;
-import io.objectbox.flatbuffers.Table;
 import io.objectbox.flatbuffers.UnionVector;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -42,8 +41,8 @@ import java.nio.ByteOrder;
  *       When using advanced setting, you should know exactly what you are doing.
  */
 @SuppressWarnings("unused")
-public final class FlatStoreOptions extends Table {
-  public static void ValidateVersion() { Constants.FLATBUFFERS_23_5_26(); }
+public final class FlatStoreOptions extends io.objectbox.flatbuffers.Table {
+  public static void ValidateVersion() { Constants.FLATBUFFERS_26_12_11(); }
   public static FlatStoreOptions getRootAsFlatStoreOptions(ByteBuffer _bb) { return getRootAsFlatStoreOptions(_bb, new FlatStoreOptions()); }
   public static FlatStoreOptions getRootAsFlatStoreOptions(ByteBuffer _bb, FlatStoreOptions obj) { _bb.order(ByteOrder.LITTLE_ENDIAN); return (obj.__assign(_bb.getInt(_bb.position()) + _bb.position(), _bb)); }
   public void __init(int _i, ByteBuffer _bb) { __reset(_i, _bb); }

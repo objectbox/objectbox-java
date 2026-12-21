@@ -157,6 +157,8 @@ public class QueryBuilder<T> {
 
     private native void nativeSetParameterAlias(long conditionHandle, String alias);
 
+    private native void nativeIgnoreIndex(long conditionHandle);
+
     private native long nativeRelationCount(long handle, long storeHandle, int relationOwnerEntityId, int propertyId,
                                             int relationCount);
 
@@ -600,6 +602,18 @@ public class QueryBuilder<T> {
             lastCondition = currentCondition;
         }
         lastPropertyCondition = currentCondition;
+    }
+
+    /**
+     * Sets the "ignore index" hint on the previous condition, see {@link PropertyQueryCondition#ignoreIndex()}.
+     */
+    @Internal
+    void internalIgnoreIndex() {
+        verifyHandle();
+        if (lastPropertyCondition == 0) {
+            throw new IllegalStateException("No previous condition. Before you can ignore its index, you must first have a condition.");
+        }
+        nativeIgnoreIndex(lastPropertyCondition);
     }
 
     @Internal

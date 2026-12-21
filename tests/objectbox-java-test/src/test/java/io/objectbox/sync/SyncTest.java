@@ -324,7 +324,8 @@ public class SyncTest extends AbstractObjectBoxTest {
                         | SyncFlags.DebugLogFilterVariables
                         | SyncFlags.RemoveWithObjectData
                         | SyncFlags.DebugLogTxLogs
-                        | SyncFlags.SkipInvalidTxOps)
+                        | SyncFlags.SkipInvalidTxOps
+                        | SyncFlags.DebugLogMesh)
                 .build().close();
     }
 

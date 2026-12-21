@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 ObjectBox Ltd.
+ * Copyright 2026 ObjectBox Ltd. https://objectbox.io
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,7 +30,6 @@ import io.objectbox.flatbuffers.LongVector;
 import io.objectbox.flatbuffers.ShortVector;
 import io.objectbox.flatbuffers.StringVector;
 import io.objectbox.flatbuffers.Struct;
-import io.objectbox.flatbuffers.Table;
 import io.objectbox.flatbuffers.UnionVector;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;

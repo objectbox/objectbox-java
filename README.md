@@ -1,26 +1,17 @@
-<p align="center"><img width="466" src="https://raw.githubusercontent.com/objectbox/objectbox-java/master/logo.png" alt="ObjectBox"></p>
-
-<p align="center">
-  <a href="https://docs.objectbox.io/getting-started">Getting Started</a> •
-  <a href="https://docs.objectbox.io">Documentation</a> •
-  <a href="https://github.com/objectbox/objectbox-examples">Example Apps</a> •
-  <a href="https://github.com/objectbox/objectbox-java/issues">Issues</a>
+<!-- Wrap logo in picture tag to prevent it from linking to the logo file. -->
+<p>
+  <picture>
+    <img src="https://raw.githubusercontent.com/objectbox/objectbox-java/main/logo.png" alt="ObjectBox" width="400">
+  </picture>
 </p>
 
-<p align="center">
-  <a href="https://github.com/objectbox/objectbox-java/releases/latest">
-    <img src="https://img.shields.io/github/v/release/objectbox/objectbox-java?color=7DDC7D&style=flat-square" alt="Latest Release">
-  </a>
-  <a href="https://github.com/objectbox/objectbox-java/stargazers">
-    <img src="https://img.shields.io/github/stars/objectbox/objectbox-java?color=17A6A6&logo=github&style=flat-square" alt="Star objectbox-java">
-  </a>
-  <a href="https://github.com/objectbox/objectbox-java/blob/main/LICENSE.txt">
-    <img src="https://img.shields.io/github/license/objectbox/objectbox-java?color=7DDC7D&logo=apache&style=flat-square" alt="Apache 2.0 license">
-  </a>
-  <a href="https://twitter.com/ObjectBox_io">
-    <img src="https://img.shields.io/twitter/follow/objectbox_io?color=%20%2300aced&logo=twitter&style=flat-square" alt="Follow @ObjectBox_io">
-  </a>
-</p>
+[Getting Started](https://docs.objectbox.io/getting-started) •
+[Documentation](https://docs.objectbox.io) •
+[Example Apps](https://github.com/objectbox/objectbox-examples) •
+[Issues](https://github.com/objectbox/objectbox-java/issues) •
+[News](https://objectbox.io/blog/)
+
+[![Latest Release](https://img.shields.io/github/v/release/objectbox/objectbox-java)](https://github.com/objectbox/objectbox-java/releases/latest)
 
 # ObjectBox - Fast and Efficient Java Database (Android, JVM) with Vector Search
 
@@ -31,7 +22,7 @@ Enjoy exceptional speed, battery-friendly resource usage, and environmentally-fr
 
 ObjectBox provides a store with boxes to put objects into:
 
-#### JVM + Java example
+**JVM + Java example**
 
 ```java
 // Annotate a class to create a Box
@@ -58,7 +49,7 @@ box.put(person);              // Update
 box.remove(person);           // Delete
 ```
 
-#### Android + Kotlin example
+**Android + Kotlin example**
 
 ```kotlin
 // Annotate a class to create a Box
@@ -70,17 +61,17 @@ data class Person(
 )
  
 val store = MyObjectBox.builder()
-                .androidContext(context)
-                .build()
+    .androidContext(context)
+    .build()
  
 val box = store.boxFor(Person::class)
  
 var person = Person(firstName = "Joe", lastName = "Green")
-val id = box.put()   // Create
-person = box.get(id) // Read
+val id = box.put(person)  // Create
+person = box.get(id)      // Read
 person.lastName = "Black"
-box.put(person)     // Update
-box.remove(person)  // Delete
+box.put(person)           // Update
+box.remove(person)        // Delete
 ```
 
 ## Table of Contents
@@ -89,6 +80,7 @@ box.remove(person)  // Delete
 - [Getting Started](#getting-started)
   - [Gradle setup](#gradle-setup)
   - [Maven setup](#maven-setup)
+- [FAQ and Troubleshooting](#frequently-asked-questions-and-troubleshooting)
 - [Why use ObjectBox?](#why-use-objectbox-for-java-data-management)
 - [Community and Support](#community-and-support)
 - [Changelog](#changelog)
@@ -97,11 +89,11 @@ box.remove(person)  // Delete
 
 ## Key Features
 
-🧠 **First on-device vector database:** easily manage vector data and perform fast vector search
-🏁 **High performance:** exceptional speed, outperforming alternatives like SQLite and Realm in all CRUD operations.\
-💚 **Efficient Resource Usage:** minimal CPU, power and memory consumption for maximum flexibility and sustainability.\
-🔗 **[Built-in Object Relations](https://docs.objectbox.io/relations):** built-in support for object relations, allowing you to easily establish and manage relationships between objects.\
-👌 **Ease of use:** concise API that eliminates the need for complex SQL queries, saving you time and effort during development.
+- 🧠 **First on-device vector database:** easily manage vector data and perform fast vector search
+- 🏁 **High performance:** exceptional speed, outperforming alternatives like SQLite and Realm in all CRUD operations.
+- 💚 **Efficient Resource Usage:** minimal CPU, power and memory consumption for maximum flexibility and sustainability.
+- 🔗 **[Built-in Object Relations](https://docs.objectbox.io/relations):** built-in support for object relations, allowing you to easily establish and manage relationships between objects.
+- 👌 **Ease of use:** concise API that eliminates the need for complex SQL queries, saving you time and effort during development.
 
 ## Getting Started
 
@@ -126,17 +118,20 @@ The database libraries available for the ObjectBox Java SDK support:
 The ObjectBox Java SDK supports:
 
 - Java 8 or newer
-- Kotlin 1.7 or newer
+- Kotlin 2.2 or newer
 
 The [ObjectBox Gradle plugin](https://github.com/objectbox/objectbox-java-generator) supports:
 
-- Gradle 7.0 or newer
+- Gradle 8.3 or newer
 - Android Gradle Plugin 8.1 or newer
 - JDK 11 or newer
 
 ### Gradle setup
 
 For Gradle projects, add the required plugins to your root Gradle script.
+
+> [!NOTE]
+> Using KSP instead of kapt is new. Please report any issues you find!
 
 When using a [TOML version catalog](https://docs.gradle.org/current/userguide/version_catalogs.html) and plugins syntax 
 (for alternatives see below):
@@ -149,14 +144,18 @@ When using a [TOML version catalog](https://docs.gradle.org/current/userguide/ve
 agp = "AGP_VERSION"
 # If using Kotlin
 kotlin = "KOTLIN_VERSION"
+# To use KSP instead of kapt
+ksp = "KSP_VERSION" # https://github.com/google/ksp/releases
 
 # Define a variable for the version of the ObjectBox plugin
-objectbox = "6.0.0-rc"
+objectbox = "6.0.0-rc.2"
 
 [plugins]
 # For an Android project, using Android Gradle Plugin 9.0 or newer
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-kapt = { id = "com.android.legacy-kapt", version.ref = "agp" }
+# Or, to use KSP instead of kapt
+kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
 # For an Android project, using Android Gradle Plugin 8.13 or older
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -166,6 +165,8 @@ kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
 # For a JVM project, if using Kotlin 
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
+# Or, to use KSP instead of kapt
+kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
 # Add an alias for the ObjectBox plugin
 objectbox = { id = "io.objectbox", version.ref = "objectbox" }
@@ -177,8 +178,10 @@ objectbox = { id = "io.objectbox", version.ref = "objectbox" }
 plugins {
     // For an Android project, using Android Gradle Plugin 9.0 or newer
     alias(libs.plugins.android.application) apply false
-    alias(libs.plugins.kotlin.kapt) apply false  
-  
+    alias(libs.plugins.kotlin.kapt) apply false
+    // Or, to use KSP instead of kapt
+    alias(libs.plugins.kotlin.ksp) apply false
+
     // For an Android project, using Android Gradle Plugin 8.13 or older
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.android) apply false
@@ -187,7 +190,9 @@ plugins {
     // For a JVM project, if using Kotlin
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.kapt) apply false
-  
+    // Or, to use KSP instead of kapt
+    alias(libs.plugins.kotlin.ksp) apply false
+
     // Add the ObjectBox plugin
     alias(libs.plugins.objectbox) apply false  
 }
@@ -221,6 +226,8 @@ plugins {
     // For an Android project, using Android Gradle Plugin 9.0 or newer
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.kapt)
+    // Or, to use KSP instead of kapt
+    alias(libs.plugins.kotlin.ksp)
     
     // For an Android project, using Android Gradle Plugin 8.13 or older
     alias(libs.plugins.android.application)
@@ -232,6 +239,8 @@ plugins {
     // Optional, if using Kotlin
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kotlin.kapt)
+    // Or, to use KSP instead of kapt
+    alias(libs.plugins.kotlin.ksp)
 
     // Finally, apply the ObjectBox plugin
     alias(libs.plugins.objectbox)
@@ -251,7 +260,7 @@ Your project can now use ObjectBox, continue by [defining entity classes](https:
 
 plugins {
     // Add the ObjectBox plugin
-    id("io.objectbox") version "6.0.0-rc" apply false
+    id("io.objectbox") version "6.0.0-rc.2" apply false
 }
 ```
 
@@ -283,7 +292,7 @@ dependencyResolutionManagement {
 
 buildscript {
     // Define a variable for the ObjectBox plugin version
-    val objectboxVersion by extra("6.0.0-rc")
+    val objectboxVersion by extra("6.0.0-rc.2")
   
     repositories {
         // Add Maven Central to the plugin repositories     
@@ -313,7 +322,7 @@ allprojects {
 
 buildscript {
     // Define a variable for the ObjectBox plugin version
-    ext.objectboxVersion = "6.0.0-rc"
+    ext.objectboxVersion = "6.0.0-rc.2"
   
     repositories {        
         // Add Maven Central to the plugin repositories
@@ -344,8 +353,10 @@ Then, in the Gradle script of your subproject apply the necessary plugins using 
 plugins {
     // For an Android project, using Android Gradle Plugin 9.0 or newer
     id("com.android.application") // or id("com.android.library")
-    id("com.android.legacy-kapt") 
-  
+    id("com.android.legacy-kapt")
+    // Or, to use KSP instead of kapt
+    id("com.google.devtools.ksp")
+
     // For an Android project, using Android Gradle Plugin 8.13 or older
     id("com.android.application") // or id("com.android.library")
     id("org.jetbrains.kotlin.android") // or kotlin("android")
@@ -356,6 +367,8 @@ plugins {
     // Optional, if using Kotlin
     id("org.jetbrains.kotlin.jvm") // or kotlin("jvm")
     id("org.jetbrains.kotlin.kapt") // or kotlin("kapt")  
+    // Or, to use KSP instead of kapt
+    id("com.google.devtools.ksp")
 
     // Finally, apply the ObjectBox plugin
     id("io.objectbox")
@@ -392,15 +405,16 @@ approach is efficient for handling large data volumes and allows for easy model 
 
 ### Functionality
 
-💐 **[Queries](https://docs.objectbox.io/queries):** filter data as needed, even across relations\
-💻 **[Multiplatform](https://docs.objectbox.io/faq#on-which-platforms-does-objectbox-run):** supports Android and JVM on Linux (also on ARM), Windows and macOS\
-🌱 **Scalable:** handling millions of objects resource-efficiently with ease\
-🦮 **Statically typed:** compile time checks & optimizations\
-📃 **Automatic schema migrations:** no update scripts needed
+- 💐 **[Queries](https://docs.objectbox.io/queries):** filter data as needed, even across relations
+- 💻 **[Multiplatform](https://docs.objectbox.io/faq#on-which-platforms-does-objectbox-run):** supports Android and JVM on Linux (also on ARM), Windows and macOS
+- 🌱 **Scalable:** handling millions of objects resource-efficiently with ease
+- 🦮 **Statically typed:** compile time checks & optimizations
+- 📃 **Automatic schema migrations:** no update scripts needed
 
-**And much more than just data persistence**\
-🔄 **[ObjectBox Sync](https://objectbox.io/sync/):** keeps data in sync between devices and servers\
-🕒 **[ObjectBox TS](https://objectbox.io/time-series-database/):** time series extension for time based data
+**And much more than just data persistence:**
+
+- 🔄 **[ObjectBox Sync](https://objectbox.io/sync/):** keeps data in sync between devices and servers
+- 🕒 **[ObjectBox TS](https://objectbox.io/time-series-database/):** time series extension for time based data
 
 ## Community and Support
 
@@ -414,10 +428,10 @@ challenges in everyday app development?
 
 - Add [GitHub issues](https://github.com/ObjectBox/objectbox-java/issues)
 - Upvote important issues 👍
-- Drop us a line via contact[at]objectbox.io
+- Drop us a line via contact at objectbox.io
 - ⭐ us on GitHub if you like what you see!
 
-Thank you! Stay updated with our [blog](https://objectbox.io/blog).
+Thank you! Stay updated with our [blog](https://objectbox.io/blog/).
 
 ## Changelog
 
@@ -436,7 +450,7 @@ Besides JVM based languages like Java and Kotlin, ObjectBox also offers:
 ## License
 
 ```text
-Copyright 2017-2025 ObjectBox Ltd.
+Copyright 2017-2026 ObjectBox Ltd.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

@@ -36,6 +36,7 @@ public abstract class PropertyQueryConditionImpl<T> extends QueryConditionImpl<T
     // Note: Expose for DAOcompat
     public final Property<T> property;
     private String alias;
+    private boolean ignoreIndex;
 
     PropertyQueryConditionImpl(Property<T> property) {
         this.property = property;
@@ -47,10 +48,19 @@ public abstract class PropertyQueryConditionImpl<T> extends QueryConditionImpl<T
         return this;
     }
 
+    @Override
+    public PropertyQueryCondition<T> ignoreIndex() {
+        this.ignoreIndex = true;
+        return this;
+    }
+
     // Note: Expose for DAOcompat
     @Override
     public void apply(QueryBuilder<T> builder) {
         applyCondition(builder);
+        if (ignoreIndex) {
+            builder.internalIgnoreIndex();
+        }
         if (alias != null && alias.length() != 0) {
             builder.parameterAlias(alias);
         }
@@ -615,6 +625,11 @@ public abstract class PropertyQueryConditionImpl<T> extends QueryConditionImpl<T
         public NearestNeighborQueryCondition<T> alias(String name) {
             super.alias(name);
             return this;
+        }
+
+        @Override
+        public PropertyQueryCondition<T> ignoreIndex() {
+            throw new IllegalArgumentException("A nearest neighbor condition requires its index.");
         }
 
         @Override
