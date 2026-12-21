@@ -58,5 +58,11 @@ public final class SyncFlags {
    * Skips invalid (put object) operations in the TX log instead of failing.
    */
   public static final int SkipInvalidTxOps = 32;
+  /**
+   * Enables debug logging of Mesh Sync connections, e.g. discoveries, connects, disconnects and rejected peers
+   * (logged at info level, so release builds include them too).
+   * Client-only: setting this flag for Sync server has no effect.
+   */
+  public static final int DebugLogMesh = 64;
 }
 
