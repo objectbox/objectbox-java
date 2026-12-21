@@ -7,9 +7,24 @@ For more insights into what changed in the database libraries, [check the Object
 ## Next release
 
 - Update Android and JVM libraries to database version `6.0.0-rc2-2026-12-20`.
+  - Queries: "in" (one of) conditions on indexed integer properties (int, long, date, relation) now use the index instead of checking all objects.
+  - Fixed concurrent write transactions failing a commit and then blocking all other writers.
+  - Fixed indexes missing objects after a model update added a property along with its index: values that objects already had for that property were not indexed, so queries using the index (also vector search) did not find them. Objects have such values e.g. if they were synced from peers using a newer model, or if the property was removed and added again. Note: this applies to model updates from this version on; it does not repair existing indexes.
+  - Fixed stale index entries when an indexed property value of an object changed from zero (or an empty string) to null: queries using the index still found the object by its old value, and the entry also stayed when the object was removed. Note: this does not repair existing index entries.
+  - Fixed the order of query results by a float or double property having null values: nulls are first by default, but came after negative values and zero.
+  - Windows: closing a store while a transaction or query was still active waited too long for it to finish (e.g. 16 s instead of 1 s for a transaction).
+  - Vector search: improved caching of vectors, e.g. in concurrent situations.
 - Queries: add `ignoreIndex()` for conditions that match most objects, e.g. a broad filter of a vector search: `Chunk_.fileKey.oneOf(keys).ignoreIndex()`. The condition is then checked per object instead of using the index of the property. Switch it on or off on a built query with `query.setParameterIgnoreIndex(Chunk_.fileKey, true)`.
 - KSP: when using `@Convert`, correctly map Kotlin types (like `IntArray?` or `Array<Custom?>?`) to Java types.
 - When using `@Convert`, support object type arrays, like `Array<ConvertedPoint>?` or `ConvertedPoint[]`. Previously, only primitive type arrays worked (like `IntArray` or `int[]`).
+
+### Sync
+
+- **Breaking:** Mesh Sync uses a new protocol version (3): nodes do not connect to nodes of previous versions.
+* Mesh Sync: improved topology; nodes now choose their connections so that separated groups of nodes join.
+* Mesh Sync: with sync filters, changes arriving via the server now also reach nodes that are only in the mesh.
+* Mesh Sync: the sync flag `DebugLogMesh` logs connections at info level (so release builds include them too), e.g. discoveries, connects, disconnects and rejected peers with the reason.
+* Sync client: tells the server again when all its outgoing changes were acknowledged, so the server can clean up the data it keeps for this client to detect changes sent twice. This did not work since version 5.0.
 
 ## 6.0.0-rc - 2026-11-16
 
