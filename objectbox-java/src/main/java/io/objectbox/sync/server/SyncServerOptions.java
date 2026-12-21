@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 ObjectBox Ltd.
+ * Copyright 2026 ObjectBox Ltd. https://objectbox.io
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,7 +30,6 @@ import io.objectbox.flatbuffers.LongVector;
 import io.objectbox.flatbuffers.ShortVector;
 import io.objectbox.flatbuffers.StringVector;
 import io.objectbox.flatbuffers.Struct;
-import io.objectbox.flatbuffers.Table;
 import io.objectbox.flatbuffers.UnionVector;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -39,8 +38,8 @@ import java.nio.ByteOrder;
  * The Sync server configuration used to configure a starting Sync Server.
  */
 @SuppressWarnings("unused")
-public final class SyncServerOptions extends Table {
-  public static void ValidateVersion() { Constants.FLATBUFFERS_23_5_26(); }
+public final class SyncServerOptions extends io.objectbox.flatbuffers.Table {
+  public static void ValidateVersion() { Constants.FLATBUFFERS_26_12_11(); }
   public static SyncServerOptions getRootAsSyncServerOptions(ByteBuffer _bb) { return getRootAsSyncServerOptions(_bb, new SyncServerOptions()); }
   public static SyncServerOptions getRootAsSyncServerOptions(ByteBuffer _bb, SyncServerOptions obj) { _bb.order(ByteOrder.LITTLE_ENDIAN); return (obj.__assign(_bb.getInt(_bb.position()) + _bb.position(), _bb)); }
   public void __init(int _i, ByteBuffer _bb) { __reset(_i, _bb); }
@@ -140,21 +139,21 @@ public final class SyncServerOptions extends Table {
   public ByteBuffer requiredCredentialsInByteBuffer(ByteBuffer _bb) { return __vector_in_bytebuffer(_bb, 32, 4); }
 
   public static int createSyncServerOptions(FlatBufferBuilder builder,
-                                            int urlOffset,
-                                            int authenticationMethodsOffset,
-                                            long syncFlags,
-                                            long syncServerFlags,
-                                            int certificatePathOffset,
-                                            long workerThreads,
-                                            long historySizeMaxKb,
-                                            long historySizeTargetKb,
-                                            int adminUrlOffset,
-                                            long adminThreads,
-                                            int clusterIdOffset,
-                                            int clusterPeersOffset,
-                                            long clusterFlags,
-                                            int jwtConfigOffset,
-                                            int requiredCredentialsOffset) {
+      int urlOffset,
+      int authenticationMethodsOffset,
+      long syncFlags,
+      long syncServerFlags,
+      int certificatePathOffset,
+      long workerThreads,
+      long historySizeMaxKb,
+      long historySizeTargetKb,
+      int adminUrlOffset,
+      long adminThreads,
+      int clusterIdOffset,
+      int clusterPeersOffset,
+      long clusterFlags,
+      int jwtConfigOffset,
+      int requiredCredentialsOffset) {
     builder.startTable(15);
     SyncServerOptions.addHistorySizeTargetKb(builder, historySizeTargetKb);
     SyncServerOptions.addHistorySizeMaxKb(builder, historySizeMaxKb);

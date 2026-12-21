@@ -30,7 +30,6 @@ import io.objectbox.flatbuffers.LongVector;
 import io.objectbox.flatbuffers.ShortVector;
 import io.objectbox.flatbuffers.StringVector;
 import io.objectbox.flatbuffers.Struct;
-import io.objectbox.flatbuffers.Table;
 import io.objectbox.flatbuffers.UnionVector;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -41,8 +40,8 @@ import java.nio.ByteOrder;
  * Changing these values causes re-indexing, which can take a while due to the complex nature of HNSW.
  */
 @SuppressWarnings("unused")
-public final class HnswParams extends Table {
-  public static void ValidateVersion() { Constants.FLATBUFFERS_23_5_26(); }
+public final class HnswParams extends io.objectbox.flatbuffers.Table {
+  public static void ValidateVersion() { Constants.FLATBUFFERS_26_12_11(); }
   public static HnswParams getRootAsHnswParams(ByteBuffer _bb) { return getRootAsHnswParams(_bb, new HnswParams()); }
   public static HnswParams getRootAsHnswParams(ByteBuffer _bb, HnswParams obj) { _bb.order(ByteOrder.LITTLE_ENDIAN); return (obj.__assign(_bb.getInt(_bb.position()) + _bb.position(), _bb)); }
   public void __init(int _i, ByteBuffer _bb) { __reset(_i, _bb); }
